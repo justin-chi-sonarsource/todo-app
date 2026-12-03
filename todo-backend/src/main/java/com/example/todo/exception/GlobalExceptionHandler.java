@@ -1,6 +1,7 @@
 
 package com.example.todo.exception;
 
+import com.example.todo.model.ApiError;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -39,8 +40,9 @@ public class GlobalExceptionHandler {
     public ResponseEntity<Map<String, String>> handleNotFound(
             TodoNotFoundException ex) {
 
+        ApiError apiError = ApiError.from(ex);
         return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                .body(Map.of("error", ex.getMessage()));
+                .body(Map.of("error", apiError.getMessage()));
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)

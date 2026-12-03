@@ -1,6 +1,12 @@
 package com.example.todo.model;
 
+import com.example.todo.exception.TodoNotFoundException;
+
 public class ApiError {
+
+    public static ApiError from(TodoNotFoundException ex) {
+        return new ApiError(404, ex.getMessage());
+    }
 
     private int status;
     private String message;
