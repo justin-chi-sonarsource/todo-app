@@ -8,14 +8,12 @@ repositories {
         url = uri('https://repo.example.invalid/maven')
         credentials {
             username = 'build-user'
-            // Expected: secrets:S6689 (GitHub token), not the generic password rule.
-            password = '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'
+            password = System.getenv('GITHUB_TOKEN')
         }
     }
 }
 
 ext {
-    // Expected: secrets:S6290 (AWS secret access key).
-    awsSecretAccessKey = 'kHeUAwnSUizTWpSbyGAz4f+As5LshPIjvtpswqGb'
+    awsSecretAccessKey = System.getenv('AWS_SECRET_ACCESS_KEY')
 }
 
