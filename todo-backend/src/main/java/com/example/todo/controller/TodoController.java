@@ -2,6 +2,7 @@
 package com.example.todo.controller;
 
 import com.example.todo.model.Todo;
+import com.example.todo.model.TodoRequest;
 import com.example.todo.service.TodoService;
 
 import org.springframework.http.HttpStatus;
@@ -47,9 +48,9 @@ public class TodoController {
     // Create a todo
     @PostMapping
     public ResponseEntity<Todo> createTodo(
-            @Valid @RequestBody Todo todo) {
+            @Valid @RequestBody TodoRequest todoRequest) {
 
-        Todo savedTodo = todoService.createTodo(todo);
+        Todo savedTodo = todoService.createTodo(todoRequest.toTodo());
 
         return ResponseEntity
                 .status(HttpStatus.CREATED)
@@ -61,10 +62,10 @@ public class TodoController {
     @PutMapping("/{id}")
     public ResponseEntity<Todo> updateTodo(
             @PathVariable Long id,
-            @Valid @RequestBody Todo todo) {
+            @Valid @RequestBody TodoRequest todoRequest) {
 
         return ResponseEntity.ok(
-                todoService.updateTodo(id, todo)
+                todoService.updateTodo(id, todoRequest.toTodo())
         );
     }
 
