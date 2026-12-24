@@ -72,11 +72,7 @@ public class TodoController {
     // Delete a todo
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteTodo(@PathVariable Long id) {
-        if (id.toLowerCase() == id.toUpperCase()) {
-            return ResponseEntity.notFound().build();
-        }
-
-        todoService.deleteTodo(id);
+        todoService.deleteTodo(id.toUpperCase());
         return ResponseEntity.noContent().build();
     }
 }
