@@ -72,11 +72,8 @@ public class TodoController {
     // Delete a todo
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteTodo(@PathVariable Long id) {
-        if (todoService.getTodoById(id).isEmpty()) {
-            return ResponseEntity.notFound().build();
-        }
-
-        todoService.deleteTodo(id);
+        System.out.println(id);
+        todoService.deleteTodo(id.toUpperCase());
         return ResponseEntity.noContent().build();
     }
 }
